@@ -51,11 +51,11 @@ const askUser: ToolRegistration<typeof AskParameters> = {
 	parameters: AskParameters,
 	async execute({ question }, api, context) {
 		const answer = await api.readSignal(Answer, "answer", context);
-		if (answer !== undefined && "value" in answer) {
+		if (answer?.kind === "value") {
 			return { output: [{ type: "text", text: answer.value.text }] };
 		}
 		await showQuestion(api.taskId, question);
-		return { sleep: { signals: [Answer.key("answer")] } };
+		return { kind: "sleep", signals: [Answer.key("answer")] };
 	},
 };
 
@@ -64,6 +64,8 @@ await this.harness.signal(taskId, Answer, "answer", { text: "Yes" });
 ```
 
 </TypeScriptExample>
+
+This example uses the tool park shape of Pi 1.6.1, which a new install of v0.34.0 gets. Pi 1.6.0 used `{ sleep: { signals } }` instead. Agents SDK v0.34.1 requires Pi 1.6.1. Refer to [Tools that wait](/agents/harnesses/pi/#tools-that-wait).
 
 While the question is open, the session's run is still going, and the object can hibernate or be evicted. `harness.signal()` wakes the object, and Pi runs the tool again with the answer.
 
