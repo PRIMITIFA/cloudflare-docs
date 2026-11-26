@@ -115,9 +115,9 @@ For information on the available functions, refer to [Functions](/ruleset-engine
 
 ## Date and signing functions
 
-Use [`format_date()`](/ruleset-engine/rules-language/functions/#format_date) to format `http.request.timestamp.sec` as UTC text. You can set a timestamp header and calculate a signature from the same timestamp in one rule.
+Use [`format_date()`](/ruleset-engine/rules-language/functions/#format_date) to format `http.request.timestamp.sec` as UTC text. This function is available on all plans without an additional entitlement. You can set a timestamp header and calculate a signature from the same timestamp in one rule.
 
-The [HMAC functions](/ruleset-engine/rules-language/functions/#hmac_sha256) and [`sign_sigv4_hmac_sha256()`](/ruleset-engine/rules-language/functions/#sign_sigv4_hmac_sha256) require a specific entitlement. Contact your account team to enable access.
+The [HMAC functions](/ruleset-engine/rules-language/functions/#hmac_sha256) and [`sign_sigv4_hmac_sha256()`](/ruleset-engine/rules-language/functions/#sign_sigv4_hmac_sha256) are available on Pro, Business, and Enterprise plans.
 
 The following limits apply to each header value expression:
 

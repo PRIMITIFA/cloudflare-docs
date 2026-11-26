@@ -19,6 +19,6 @@ format_date(http.request.timestamp.sec, "%Y%m%dT%H%M%SZ")
 
 The same rule can build an `Authorization` header from that request timestamp. Callers do not need to supply a date header. You remain responsible for constructing the canonical request and string to sign.
 
-The signing functions require a specific entitlement. Contact your account team to enable access. `format_date()` does not require the signing entitlement.
+The HMAC and SigV4 signing functions are available on Pro, Business, and Enterprise plans. `format_date()` is available on all plans without an additional entitlement. Use it in URI, request header, and response header rewrite expressions, not rule filters.
 
 For complete expressions and security considerations, refer to [Sign requests to private S3 and GCS buckets](/rules/transform/examples/sign-private-storage-requests/) and the [Rules language function reference](/ruleset-engine/rules-language/functions/).

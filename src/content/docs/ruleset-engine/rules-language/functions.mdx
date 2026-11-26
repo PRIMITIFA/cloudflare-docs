@@ -222,7 +222,9 @@ This expression returns `"20240102T030405Z"`. To generate a credential-scope dat
 Negative timestamps represent times before the Unix epoch. The supported UTC years range from `-999999` through `999999`. Negative years include a minus sign, and years above `9999` include a plus sign. A nil or out-of-range timestamp returns nil.
 
 :::note
-Use `format_date()` in rewrite expressions of [Transform Rules](/rules/transform/), not filter expressions. It can appear up to four times per rewrite expression. The only supported field argument is `http.request.timestamp.sec`. Other fields, including `http.request.timestamp.msec`, and computed timestamps are not supported.
+The `format_date()` function is available on all plans without an additional entitlement. Use it in URI, request header, and response header rewrite expressions of [Transform Rules](/rules/transform/), not filter expressions.
+
+It can appear up to four times per rewrite expression. The only supported field argument is `http.request.timestamp.sec`. Other fields, including `http.request.timestamp.msec`, and computed timestamps are not supported.
 :::
 
 ### `hash_in_range`
@@ -304,7 +306,7 @@ If either argument is nil, the function returns nil. Empty input and empty keys 
 These argument and encoding rules also apply to `hmac_md5()`, `hmac_sha1()`, and `hmac_sha512()`.
 
 :::note
-The HMAC signing functions require a specific entitlement. Contact your account team to enable access. In request and response header rewrite expressions, each HMAC function can appear up to five times. Arguments remain subject to the phase's field restrictions.
+The HMAC signing functions are available on Pro, Business, and Enterprise plans. In request and response header rewrite expressions, each HMAC function can appear up to five times. Arguments remain subject to the phase's field restrictions.
 :::
 
 For Signature Version 4, use [`sign_sigv4_hmac_sha256()`](#sign_sigv4_hmac_sha256) instead of nesting HMAC calls. To validate Cloudflare timed tokens, use [`is_timed_hmac_valid_v0()`](#hmac-validation).
@@ -636,7 +638,7 @@ encode_base64(hmac_sha256(concat(to_string(ip.src), to_string(http.request.times
 
 :::note[Notes]
 
-The `sha256()` function is available as an Enterprise add-on and requires a specific entitlement. Contact your account team to enable it.
+The `sha256()` function is available on Pro, Business, and Enterprise plans.
 
 You can only use the `sha256()` function in rewrite expressions of [Transform Rules](/rules/transform/).
 
@@ -688,7 +690,7 @@ String and byte arguments accept literals, supported fields, or function results
 The timestamp has the same supported range as [`format_date()`](#format_date). An out-of-range timestamp returns nil.
 
 :::note
-This function requires the same entitlement as the [HMAC signing functions](#hmac_sha256). Contact your account team to enable access. In request and response header rewrite expressions, it can appear once per expression.
+This function is available on Pro, Business, and Enterprise plans, with the same access requirements as the [HMAC signing functions](#hmac_sha256). In request and response header rewrite expressions, it can appear once per expression.
 :::
 
 For complete request header expressions, refer to [Sign requests to private S3 and GCS buckets](/rules/transform/examples/sign-private-storage-requests/).
